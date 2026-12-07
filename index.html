@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Beginner Quiz</title>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --card: #131a2b;
+    --card-2: #1a2238;
+    --border: #263152;
+    --text: #e8ecf8;
+    --muted: #8b95b5;
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+    --good: #22c55e;
+    --bad: #ef4444;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(124,92,255,.18), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(34,211,238,.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .app {
+    width: 100%;
+    max-width: 640px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  h1 { font-size: 1.7rem; margin-bottom: 6px; }
+  .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .chip {
+    background: var(--card-2); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; font-size: .85rem; color: var(--muted);
+  }
+  .btn {
+    width: 100%; border: 0; cursor: pointer;
+    padding: 15px; border-radius: 14px; font-size: 1rem; font-weight: 600;
+    color: #fff; background: linear-gradient(90deg, var(--accent), #5b8cff);
+    transition: transform .15s, opacity .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+  .hidden { display: none; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .count { color: var(--muted); font-size: .95rem; }
+  .timer {
+    font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem;
+    padding: 7px 14px; border-radius: 12px;
+    background: var(--card-2); border: 1px solid var(--border); color: var(--accent-2);
+  }
+  .timer.warn { color: var(--warn); border-color: var(--warn); }
+  .timer.danger { color: var(--bad); border-color: var(--bad); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+
+  .bar { height: 6px; background: var(--card-2); border-radius: 99px; overflow: hidden; margin-bottom: 24px; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s; }
+
+  .topic { font-size: .8rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+  .q { font-size: 1.35rem; line-height: 1.4; margin-bottom: 20px; }
+  .q b { color: var(--accent-2); border-bottom: 2px dashed var(--accent-2); padding: 0 6px; }
+
+  .opts { display: grid; gap: 10px; margin-bottom: 16px; }
+  .opt {
+    text-align: left; width: 100%; cursor: pointer;
+    background: var(--card-2); border: 1.5px solid var(--border); color: var(--text);
+    padding: 14px 16px; border-radius: 14px; font-size: 1.05rem;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+  .opt.correct { border-color: var(--good); background: rgba(34,197,94,.14); }
+  .opt.wrong { border-color: var(--bad); background: rgba(239,68,68,.14); }
+  .opt:disabled { cursor: default; }
+
+  .explain {
+    background: var(--card-2); border-left: 3px solid var(--accent);
+    padding: 12px 14px; border-radius: 10px; margin-bottom: 16px;
+    color: var(--muted); font-size: .95rem; line-height: 1.5;
+  }
+
+  .score-big { font-size: 3.4rem; font-weight: 800; text-align: center; margin: 8px 0 4px; }
+  .score-msg { text-align: center; color: var(--muted); margin-bottom: 22px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+  .stat b { display: block; font-size: 1.3rem; }
+  .stat span { color: var(--muted); font-size: .8rem; }
+  .review { max-height: 260px; overflow-y: auto; margin-bottom: 18px; display: grid; gap: 8px; }
+  .rev {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; font-size: .92rem; line-height: 1.45;
+  }
+  .rev .ans { color: var(--good); }
+  .rev .you { color: var(--bad); }
+  .review-title { margin-bottom: 10px; font-weight: 600; }
+
+  @media (max-width: 480px) {
+    .app { padding: 20px; }
+    .q { font-size: 1.15rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- START -->
+  <section id="start">
+    <h1><span class="grad">English Quiz</span> 🇬🇧</h1>
+    <p class="sub">Beginner daraja. Quyidagi mavzular bo'yicha 20 ta savolga 10 daqiqa ichida javob bering.</p>
+    <div class="chips">
+      <span class="chip">to be: am / is / are</span>
+      <span class="chip">my · your · his · her</span>
+      <span class="chip">our · their</span>
+      <span class="chip">⏱ 10 daqiqa</span>
+    </div>
+    <button class="btn" id="startBtn">Boshlash</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="top">
+      <div class="count" id="count">1 / 20</div>
+      <div class="timer" id="timer">10:00</div>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="topic" id="topic"></div>
+    <div class="q" id="question"></div>
+    <div class="opts" id="opts"></div>
+    <div class="explain hidden" id="explain"></div>
+    <button class="btn" id="nextBtn" disabled>Keyingisi</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <h1 style="text-align:center"><span class="grad" id="resTitle">Natija</span></h1>
+    <div class="score-big grad" id="scoreBig">0/20</div>
+    <p class="score-msg" id="scoreMsg"></p>
+    <div class="stats">
+      <div class="stat"><b id="sCorrect">0</b><span>To'g'ri</span></div>
+      <div class="stat"><b id="sWrong">0</b><span>Xato</span></div>
+      <div class="stat"><b id="sTime">0:00</b><span>Vaqt</span></div>
+    </div>
+    <div class="review-title" id="reviewTitle"></div>
+    <div class="review" id="review"></div>
+    <button class="btn" id="retryBtn">Qayta urinish</button>
+  </section>
+
+</div>
+
+<script>
+const TOTAL_SECONDS = 10 * 60;
+
+const QUESTIONS = [
+  // TO BE
+  { t: "to be", q: "I ___ a student.", o: ["am", "is", "are"], a: 0, e: "I bilan doim «am» ishlatiladi: I am." },
+  { t: "to be", q: "She ___ my sister.", o: ["am", "is", "are"], a: 1, e: "He / She / It bilan «is» ishlatiladi." },
+  { t: "to be", q: "We ___ from Uzbekistan.", o: ["am", "is", "are"], a: 2, e: "We / You / They bilan «are» ishlatiladi." },
+  { t: "to be", q: "They ___ at home.", o: ["am", "is", "are"], a: 2, e: "They bilan «are» ishlatiladi." },
+  { t: "to be", q: "He ___ a doctor.", o: ["am", "is", "are"], a: 1, e: "He bilan «is» ishlatiladi." },
+  { t: "to be", q: "You ___ my friend.", o: ["am", "is", "are"], a: 2, e: "You (yakka ham, ko'plik ham) bilan «are» ishlatiladi." },
+  { t: "to be", q: "It ___ a big city.", o: ["am", "is", "are"], a: 1, e: "It bilan «is» ishlatiladi." },
+  { t: "to be", q: "___ you tired?", o: ["Am", "Is", "Are"], a: 2, e: "So'roq gapda: Are you ...?" },
+  { t: "to be", q: "My parents ___ teachers.", o: ["is", "are", "am"], a: 1, e: "Parents ko'plik (= they), shuning uchun «are»." },
+  { t: "to be", q: "I ___ not happy today.", o: ["am", "is", "are"], a: 0, e: "I am not happy. («I isn't» deb bo'lmaydi.)" },
+  { t: "to be", q: "What ___ your name?", o: ["am", "is", "are"], a: 1, e: "Name birlik, shuning uchun «is»: What is your name?" },
+  { t: "to be", q: "Where ___ my keys?", o: ["is", "am", "are"], a: 2, e: "Keys ko'plik, shuning uchun «are»." },
+
+  // POSSESSIVES
+  { t: "my / your / his / her / our / their", q: "I have a book. It is ___ book.", o: ["my", "your", "her"], a: 0, e: "I → my (mening)." },
+  { t: "my / your / his / her / our / their", q: "She has a cat. ___ cat is white.", o: ["His", "Her", "Their"], a: 1, e: "She → her (uning, ayol kishining)." },
+  { t: "my / your / his / her / our / their", q: "He has a car. This is ___ car.", o: ["her", "his", "our"], a: 1, e: "He → his (uning, erkak kishining)." },
+  { t: "my / your / his / her / our / their", q: "We have a house. ___ house is big.", o: ["Our", "Their", "My"], a: 0, e: "We → our (bizning)." },
+  { t: "my / your / his / her / our / their", q: "They have a dog. ___ dog is small.", o: ["Our", "Her", "Their"], a: 2, e: "They → their (ularning)." },
+  { t: "my / your / his / her / our / their", q: "You have a bag. Is this ___ bag?", o: ["your", "my", "his"], a: 0, e: "You → your (sizning / sening)." },
+  { t: "my / your / his / her / our / their", q: "Anna is a teacher. ___ students are nice.", o: ["His", "Her", "Their"], a: 1, e: "Anna — ayol, shuning uchun «her»." },
+  { t: "my / your / his / her / our / their", q: "Tom and Ben are brothers. ___ mother is kind.", o: ["His", "Her", "Their"], a: 2, e: "Tom and Ben = they, shuning uchun «their»." }
+];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const $ = id => document.getElementById(id);
+let list = [], idx = 0, score = 0, answered = false;
+let remaining = TOTAL_SECONDS, tick = null, wrongList = [];
+
+function fmt(s) {
+  const m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + String(r).padStart(2, "0");
+}
+
+function show(id) {
+  ["start", "quiz", "result"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+}
+
+function startQuiz() {
+  list = shuffle(QUESTIONS).map(x => {
+    const correctText = x.o[x.a];
+    const opts = shuffle(x.o);
+    return { ...x, o: opts, a: opts.indexOf(correctText) };
+  });
+  idx = 0; score = 0; wrongList = [];
+  remaining = TOTAL_SECONDS;
+  updateTimer();
+  clearInterval(tick);
+  tick = setInterval(() => {
+    remaining--;
+    updateTimer();
+    if (remaining <= 0) finish(true);
+  }, 1000);
+  show("quiz");
+  render();
+}
+
+function updateTimer() {
+  const el = $("timer");
+  el.textContent = fmt(Math.max(remaining, 0));
+  el.classList.toggle("warn", remaining <= 120 && remaining > 60);
+  el.classList.toggle("danger", remaining <= 60);
+}
+
+function render() {
+  answered = false;
+  const item = list[idx];
+  $("count").textContent = (idx + 1) + " / " + list.length;
+  $("bar").style.width = (idx / list.length * 100) + "%";
+  $("topic").textContent = item.t;
+  $("question").innerHTML = item.q.replace("___", "<b>&nbsp;&nbsp;&nbsp;</b>");
+  $("explain").classList.add("hidden");
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = idx === list.length - 1 ? "Yakunlash" : "Keyingisi";
+  const box = $("opts");
+  box.innerHTML = "";
+  item.o.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = text;
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+}
+
+function choose(i) {
+  if (answered) return;
+  answered = true;
+  const item = list[idx];
+  const btns = document.querySelectorAll(".opt");
+  btns.forEach(b => b.disabled = true);
+  btns[item.a].classList.add("correct");
+  if (i === item.a) {
+    score++;
+  } else {
+    btns[i].classList.add("wrong");
+    wrongList.push({ q: item.q, you: item.o[i], ans: item.o[item.a], e: item.e });
+  }
+  const ex = $("explain");
+  ex.textContent = (i === item.a ? "✅ To'g'ri! " : "❌ Xato. ") + item.e;
+  ex.classList.remove("hidden");
+  $("nextBtn").disabled = false;
+}
+
+function next() {
+  if (idx >= list.length - 1) { finish(false); return; }
+  idx++;
+  render();
+}
+
+function finish(timeUp) {
+  clearInterval(tick);
+  const used = TOTAL_SECONDS - Math.max(remaining, 0);
+  const total = list.length;
+  const percent = score / total;
+  $("resTitle").textContent = timeUp ? "⏰ Vaqt tugadi" : "Natija";
+  $("scoreBig").textContent = score + " / " + total;
+  $("sCorrect").textContent = score;
+  $("sWrong").textContent = total - score;
+  $("sTime").textContent = fmt(used);
+
+  let msg;
+  if (percent === 1) msg = "Mukammal! Hammasi to'g'ri 🎉";
+  else if (percent >= 0.8) msg = "Juda yaxshi! Davom eting 💪";
+  else if (percent >= 0.5) msg = "Yomon emas, yana bir bor urinib ko'ring 🙂";
+  else msg = "Mavzuni takrorlab, qayta urinib ko'ring 📚";
+  $("scoreMsg").textContent = msg;
+
+  // Javob berilmagan savollar vaqt tugaganda xato hisoblanadi
+  const review = $("review");
+  review.innerHTML = "";
+  if (wrongList.length) {
+    $("reviewTitle").textContent = "Xatolar ustida ishlash:";
+    wrongList.forEach(w => {
+      const d = document.createElement("div");
+      d.className = "rev";
+      d.innerHTML =
+        "<div>" + w.q.replace("___", "<b>___</b>") + "</div>" +
+        "<div><span class='you'>Sizning javob: " + w.you + "</span> · <span class='ans'>To'g'ri: " + w.ans + "</span></div>" +
+        "<div style='color:var(--muted)'>" + w.e + "</div>";
+      review.appendChild(d);
+    });
+  } else {
+    $("reviewTitle").textContent = "";
+  }
+  show("result");
+}
+
+$("startBtn").onclick = startQuiz;
+$("nextBtn").onclick = next;
+$("retryBtn").onclick = startQuiz;
+</script>
+</body>
+</html>
+ 

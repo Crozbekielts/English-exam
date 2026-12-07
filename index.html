@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Exam Platform</title>
+
+<style>
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f5fa;
+ color:#18233b;
+}
+
+header {
+ background:#101d38;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+
+.container {
+ max-width:750px;
+ margin:35px auto;
+ padding:18px;
+}
+
+.card {
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 5px 25px #0001;
+}
+
+input {
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ border:1px solid #ddd;
+ border-radius:8px;
+}
+
+button {
+ background:#2458db;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:8px;
+ cursor:pointer;
+ margin-top:12px;
+ font-weight:bold;
+}
+
+button:hover {background:#173eaa}
+button:disabled {opacity:.4;cursor:not-allowed}
+
+.hidden {display:none!important}
+
+.option {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:14px;
+ margin:10px 0;
+ border:1px solid #ddd;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+.option:hover {background:#eef3ff}
+.option.selected {
+ background:#eaf0ff;
+ border-color:#2458db;
+}
+
+.option input {
+ width:auto;
+ margin:0;
+}
+
+#timer {
+ color:#d33;
+ font-size:20px;
+ font-weight:bold;
+}
+
+.progress {
+ height:8px;
+ background:#e5e9f1;
+ border-radius:10px;
+ margin:18px 0;
+ overflow:hidden;
+}
+
+#progressBar {
+ height:100%;
+ width:0%;
+ background:#2458db;
+ transition:.2s;
+}
+
+.question-info {
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ color:#777;
+ font-size:14px;
+}
+
+#question {
+ line-height:1.5;
+ margin-top:28px;
+}
+
+.nav {
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+
+#resultScore {
+ font-size:55px;
+ color:#2458db;
+ font-weight:bold;
+ text-align:center;
+}
+
+.review {
+ padding:14px 0;
+ border-top:1px solid #eee;
+ line-height:1.6;
+ font-size:14px;
+}
+
+.correct {color:green;font-weight:bold}
+.wrong {color:#d33;font-weight:bold}
+
+footer {
+ text-align:center;
+ color:#999;
+ padding:25px;
+}
+
+@media(max-width:500px) {
+ .card {padding:18px}
+ .container {margin:15px auto}
+ .nav button {padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ENGLISH EXAM PLATFORM</h1>
+<p>Improve Your English Skills</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+
+<div class="card" id="login">
+<h2>Welcome 👋</h2>
+<p>Enter your details to continue.</p>
+
+<input id="name" placeholder="Full name">
+<input id="email" type="email" placeholder="Email address">
+
+<button onclick="start()">Continue</button>
+<p id="message"></p>
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="card hidden" id="dashboard">
+
+<h2 id="welcome"></h2>
+<p>Choose your examination.</p>
+
+<h3>Beginner Grammar (A1–A2)</h3>
+
+<p>30 Questions | 20 Minutes</p>
+
+<button onclick="beginExam()">Start Examination</button>
+
+</div>
+
+<!-- EXAM -->
+
+<div class="card hidden" id="exam">
+
+<h2>Beginner Grammar</h2>
+
+<div class="question-info">
+<span id="number">Question 1 / 30</span>
+<span id="timer">20:00</span>
+</div>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<div class="nav">
+<button id="prevBtn" onclick="previous()">Previous</button>
+<button id="nextBtn" onclick="next()">Next</button>
+<button id="finishBtn" onclick="finish()" class="hidden">
+Finish Exam
+</button>
+</div>
+
+</div>
+
+<!-- RESULT -->
+
+<div class="card hidden" id="result">
+
+<h2 style="text-align:center">Examination Completed!</h2>
+
+<div id="resultScore"></div>
+
+<p id="feedback" style="text-align:center"></p>
+
+<div id="review"></div>
+
+<button onclick="location.reload()">
+Back to Home
+</button>
+
+</div>
+
+</div>
+
+<footer>
+English Exam Platform © 2026
+</footer>
+
+<script>
+
+const questions = [
+
+/* TO BE */
+
+{q:"I ___ a student.",o:["am","is","are","be"],a:0},
+{q:"She ___ my sister.",o:["am","are","is","be"],a:2},
+{q:"They ___ at school.",o:["is","am","are","be"],a:2},
+{q:"He ___ not a teacher.",o:["am","are","is","be"],a:2},
+{q:"We ___ not tired.",o:["is","am","are","be"],a:2},
+{q:"___ you happy?",o:["Is","Am","Are","Be"],a:2},
+{q:"___ he your brother?",o:["Are","Is","Am","Be"],a:1},
+{q:"I ___ not from England.",o:["is","are","am","be"],a:2},
+{q:"___ they students?",o:["Is","Am","Are","Be"],a:2},
+{q:"My mother ___ a doctor.",o:["are","am","is","be"],a:2},
+
+/* POSITIVE NEGATIVE QUESTION */
+
+{q:"Choose the correct positive sentence.",o:[
+"She not like coffee.",
+"She likes coffee.",
+"She don't likes coffee.",
+"She liking coffee."
+],a:1},
+
+{q:"Choose the correct negative sentence.",o:[
+"He doesn't play football.",
+"He don't plays football.",
+"He not play football.",
+"He doesn't plays football."
+],a:0},
+
+{q:"Choose the correct question.",o:[
+"You are like pizza?",
+"Do you like pizza?",
+"Does you like pizza?",
+"You like do pizza?"
+],a:1},
+
+{q:"Make this sentence negative: They play tennis.",o:[
+"They doesn't play tennis.",
+"They don't play tennis.",
+"They not play tennis.",
+"They don't plays tennis."
+],a:1},
+
+{q:"Choose the correct question.",o:[
+"Does she speak English?",
+"Do she speaks English?",
+"Does she speaks English?",
+"She does speak English?"
+],a:0},
+
+{q:"Choose the correct positive sentence.",o:[
+"He go to school.",
+"He going to school.",
+"He goes to school.",
+"He don't go to school."
+],a:2},
+
+{q:"Choose the correct negative sentence.",o:[
+"I doesn't understand.",
+"I don't understand.",
+"I not understands.",
+"I don't understands."
+],a:1},
+
+{q:"___ your father work here?",o:[
+"Do","Does","Is","Are"
+],a:1},
+
+{q:"Choose the correct question.",o:[
+"Does they live here?",
+"Do they lives here?",
+"Do they live here?",
+"They do lives here?"
+],a:2},
+
+{q:"She ___ watch TV every day.",o:[
+"don't","doesn't","isn't","aren't"
+],a:1},
+
+/* POSSESSIVE ADJECTIVES */
+
+{q:"I have a book. This is ___ book.",o:[
+"his","her","my","our"
+],a:2},
+
+{q:"Tom has a car. This is ___ car.",o:[
+"his","her","their","our"
+],a:0},
+
+{q:"Anna has a cat. This is ___ cat.",o:[
+"his","her","my","their"
+],a:1},
+
+{q:"We have a house. This is ___ house.",o:[
+"their","his","our","her"
+],a:2},
+
+{q:"They have a dog. This is ___ dog.",o:[
+"my","their","his","her"
+],a:1},
+
+{q:"You have a phone. Is this ___ phone?",o:[
+"your","his","our","their"
+],a:0},
+
+{q:"He loves ___ mother.",o:[
+"her","his","their","our"
+],a:1},
+
+{q:"Mary and I are students. ___ teacher is kind.",o:[
+"Their","Her","Our","His"
+],a:2},
+
+{q:"The children are playing with ___ toys.",o:[
+"his","her","their","my"
+],a:2},
+
+{q:"Sarah is doing ___ homework.",o:[
+"his","her","our","their"
+],a:1}
+
+];
+
+let current=0;
+let answers=[];
+let seconds=1200;
+let clock=null;
+let finished=false;
+
+function show(id) {
+ ["login","dashboard","exam","result"].forEach(x=>{
+ document.getElementById(x).classList.toggle("hidden",x!==id);
+ });
+ window.scrollTo(0,0);
+}
+
+function start() {
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+
+ if(!name || !email || !email.includes("@")) {
+ document.getElementById("message").textContent=
+ "Please enter your name and a valid email.";
+ return;
+ }
+
+ document.getElementById("welcome").textContent=
+ "Welcome, "+name+"!";
+
+ show("dashboard");
+}
+
+function beginExam() {
+ current=0;
+ answers=Array(questions.length).fill(null);
+ seconds=1200;
+ finished=false;
+
+ show("exam");
+ showQuestion();
+
+ clearInterval(clock);
+
+ clock=setInterval(()=>{
+ seconds--;
+
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+
+ document.getElementById("timer").textContent=
+ m+":"+String(s).padStart(2,"0");
+
+ if(seconds<=0) finish();
+
+ },1000);
+}
+
+function showQuestion() {
+
+ const q=questions[current];
+
+ document.getElementById("number").textContent=
+ "Question "+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").textContent=q.q;
+
+ document.getElementById("progressBar").style.width=
+ ((current+1)/questions.length*100)+"%";
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
+
+ q.o.forEach((option,i)=>{
+
+ const label=document.createElement("label");
+
+ label.className="option";
+
+ if(answers[current]===i)
+ label.classList.add("selected");
+
+ const radio=document.createElement("input");
+
+ radio.type="radio";
+ radio.name="answer";
+ radio.value=i;
+ radio.checked=answers[current]===i;
+
+ const text=document.createElement("span");
+ text.textContent=String.fromCharCode(65+i)+". "+option;
+
+ label.append(radio,text);
+
+ label.onclick=()=>{
+ answers[current]=i;
+ showQuestion();
+ };
+
+ options.appendChild(label);
+
+ });
+
+ document.getElementById("prevBtn").disabled=current===0;
+
+ document.getElementById("nextBtn").classList.toggle(
+ "hidden",current===questions.length-1
+ );
+
+ document.getElementById("finishBtn").classList.toggle(
+ "hidden",current!==questions.length-1
+ );
+}
+
+function next() {
+ if(answers[current]===null) {
+ alert("Please select an answer!");
+ return;
+ }
+
+ if(current<questions.length-1) {
+ current++;
+ showQuestion();
+ }
+}
+
+function previous() {
+ if(current>0) {
+ current--;
+ showQuestion();
+ }
+}
+
+function finish() {
+
+ if(finished)return;
+ finished=true;
+
+ clearInterval(clock);
+
+ let score=0;
+
+ questions.forEach((q,i)=>{
+ if(answers[i]===q.a)score++;
+ });
+
+ show("result");
+
+ document.getElementById("resultScore").textContent=
+ score+"/30";
+
+ document.getElementById("feedback").textContent=
+ score>=27?"Excellent! Outstanding work!":
+ score>=24?"Very good! Keep practising!":
+ score>=18?"Good job! Keep improving!":
+ score>=12?"You need more practice.":
+ "Keep studying and try again!";
+
+ let html="";
+
+ questions.forEach((q,i)=>{
+
+ const correct=answers[i]===q.a;
+
+ html+=`
+ <div class="review">
+ <strong>${i+1}. ${q.q}</strong><br>
+
+ Your answer:
+ <span class="${correct?"correct":"wrong"}">
+ ${answers[i]===null?"Not answered":q.o[answers[i]]}
+ </span>
+ <br>
+
+ Correct answer:
+ <span class="correct">${q.o[q.a]}</span>
+ </div>
+ `;
+
+ });
+
+ document.getElementById("review").innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>

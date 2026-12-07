@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172b">
+<title>English Exam | Beginner Grammar</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d34;--panel2:#1a2743;--line:#2a3858;--text:#f4f7ff;--muted:#aab6d0;--accent:#8b7cff;--accent2:#42d6c4;--good:#48d6a1;--bad:#ff7185;--gold:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#26315d 0,transparent 38%),linear-gradient(145deg,#0b1020,#111a31 65%,#10172b);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{border:0;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(20px,calc((100% - 1080px)/2));border-bottom:1px solid #ffffff15;background:#0b1020b8;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#45c9d7);display:grid;place-items:center;color:white;font-weight:900}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.12em}
+.top-actions{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--line);background:#ffffff08;color:var(--muted);padding:8px 12px;border-radius:999px;font-size:12px}
+main{width:min(100% - 28px,1000px);margin:34px auto 60px}
+.hero{padding:28px 0 24px}
+.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:12px 0}
+.gradient{background:linear-gradient(90deg,#fff,#b9b0ff 55%,#72e5d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.card{background:linear-gradient(160deg,#182440ed,#121b30f2);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 55px #0003}
+.card h2,.card h3{margin-top:0}
+.muted{color:var(--muted)}
+.field{display:block;margin:13px 0}
+.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1326;color:var(--text);outline:none}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff25}
+.btn{padding:12px 17px;border-radius:12px;background:linear-gradient(100deg,#7968f4,#5b83ff);color:white;font-weight:750;box-shadow:0 8px 20px #6656e633}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--muted)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{padding:9px 13px;border-radius:999px;background:#ffffff08;color:var(--muted);border:1px solid var(--line);font-size:13px}
+.tab.active{background:#8b7cff22;color:#d8d2ff;border-color:#8b7cff}
+.hidden{display:none!important}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{padding:14px;border:1px solid var(--line);border-radius:15px;background:#ffffff06}
+.stat strong{display:block;font-size:22px}
+.stat small{color:var(--muted)}
+.feature{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #ffffff10}
+.feature:last-child{border:0}
+.feature b{display:block}
+.feature small{color:var(--muted);line-height:1.5}
+.iconbox{width:36px;height:36px;flex:none;border-radius:11px;background:#8b7cff20;display:grid;place-items:center}
+.examhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.timer{font-size:20px;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}
+.progress{height:8px;background:#ffffff12;border-radius:20px;overflow:hidden;margin:18px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.question{font-size:clamp(20px,3vw,26px);line-height:1.45;margin:26px 0}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:center;gap:12px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:14px;background:#ffffff05;color:var(--text);width:100%}
+.option:hover{border-color:#8b7cff99;background:#8b7cff12}
+.option.selected{border-color:var(--accent);background:#8b7cff24}
+.letter{width:29px;height:29px;border-radius:9px;background:#ffffff12;display:grid;place-items:center;font-weight:800;color:#c9c4ff;flex:none}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.resultscore{text-align:center;font-size:clamp(48px,9vw,72px);font-weight:900;letter-spacing:-.05em;background:linear-gradient(90deg,#fff,#a99eff);-webkit-background-clip:text;color:transparent}
+.feedback{text-align:center;padding:18px;border:1px solid var(--line);border-radius:16px;background:#ffffff06;margin:16px 0}
+.feedback h3{margin:0 0 7px}
+.reviewitem{padding:14px 0;border-bottom:1px solid #ffffff12;line-height:1.65}
+.correct{color:var(--good);font-weight:750}
+.wrong{color:var(--bad);font-weight:750}
+.boardrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}
+.rank{color:var(--gold);font-weight:850}
+.notice{padding:12px 14px;border:1px solid #ffd16655;background:#ffd16612;color:#f8dda0;border-radius:12px;font-size:13px;line-height:1.5}
+.error{color:#ff9baa;font-size:13px;min-height:20px}
+footer{text-align:center;color:#71809e;padding:25px;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:16px}.card{padding:19px}.topbar{padding:13px 16px}.statrow{grid-template-columns:1fr 1fr 1fr}.top-actions .pill{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">E</div><div>ENGLISH EXAM<small>LEARN • PRACTISE • IMPROVE</small></div></div>
+ <div class="top-actions"><span class="pill">A1–A2 · Beginner</span><button class="btn ghost hidden" id="logoutBtn" onclick="logout()">Log out</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="eyebrow">Your learning journey starts here</div>
+ <h1>Build your English.<br><span class="gradient">One question at a time.</span></h1>
+ <p>Practise beginner grammar, track your progress and keep improving. Take your time, read carefully and do your best.</p>
+</section>
+
+<section id="authView" class="grid">
+ <div class="card">
+  <div class="eyebrow">Student access</div><h2 id="authTitle">Welcome back</h2>
+  <p class="muted" id="authDesc">Sign in to continue your practice.</p>
+  <div class="tabs"><button class="tab active" id="loginTab" onclick="setAuthMode('login')">Login</button><button class="tab" id="registerTab" onclick="setAuthMode('register')">Create account</button></div>
+  <label class="field"><span>Full name</span><input id="authName" autocomplete="name" placeholder="Your name"></label>
+  <label class="field"><span>Email address</span><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></label>
+  <label class="field"><span>Password</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+  <button class="btn" id="authSubmit" onclick="authenticate()">Login to platform</button>
+  <p class="error" id="authError"></p>
+  <div class="notice">Demo mode: this version stores demo accounts and results only in this browser. Do not use a real or reused password. It is not secure authentication.</div>
+ </div>
+ <aside class="card">
+  <div class="eyebrow">What you can do</div><h2>Practice with purpose.</h2>
+  <div class="feature"><div class="iconbox">✦</div><div><b>Focused grammar test</b><small>30 multiple-choice questions on am/is/are and possessive adjectives.</small></div></div>
+  <div class="feature"><div class="iconbox">◷</div><div><b>20-minute timer</b><small>Work at your own pace and finish before time runs out.</small></div></div>
+  <div class="feature"><div class="iconbox">✓</div><div><b>Instant feedback</b><small>See your score, correct answers and supportive feedback.</small></div></div>
+  <div class="feature"><div class="iconbox">♛</div><div><b>Personal leaderboard</b><small>Compare saved results on this same browser.</small></div></div>
+ </aside>
+</section>
+
+<section id="dashboardView" class="hidden">
+ <div class="card">
+  <div class="eyebrow">Student dashboard</div><h2 id="hello">Welcome!</h2><p class="muted">Ready for today's practice?</p>
+  <div class="statrow"><div class="stat"><strong id="bestScore">—</strong><small>Best score</small></div><div class="stat"><strong id="testsTaken">0</strong><small>Tests taken</small></div><div class="stat"><strong>20 min</strong><small>Test duration</small></div></div>
+  <div class="grid" style="margin-top:20px">
+   <div class="card" style="padding:20px"><div class="eyebrow">Available exam</div><h2>Beginner Grammar</h2><p class="muted">A1–A2 · 30 questions · 20 minutes</p><p>Topics: <b>am / is / are</b> and <b>my, your, his, her, our, their</b>.</p><button class="btn" onclick="beginExam()">Start examination →</button></div>
+   <div class="card" style="padding:20px"><div class="eyebrow">Your progress</div><h3>Recent results</h3><div id="recentResults" class="muted">No tests completed yet.</div><button class="btn secondary" style="margin-top:12px" onclick="showLeaderboard()">View ranking</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="examView" class="card hidden">
+ <div class="examhead"><div><div class="eyebrow">Beginner Grammar · A1–A2</div><h2 style="margin:6px 0">Knowledge check</h2></div><div class="timer" id="timer">20:00</div></div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="qmeta"><span id="questionNumber">Question 1 / 30</span><span id="answeredCount">0 answered</span></div>
+ <h3 class="question" id="questionText"></h3><div class="options" id="options"></div>
+ <div class="nav"><button class="btn secondary" id="prevBtn" onclick="move(-1)">← Previous</button><button class="btn" id="nextBtn" onclick="move(1)">Next →</button><button class="btn hidden" id="finishBtn" onclick="finishExam(false)">Finish test ✓</button></div>
+</section>
+
+<section id="resultView" class="card hidden">
+ <div class="eyebrow" style="text-align:center">Test completed</div><h2 style="text-align:center">Your result</h2>
+ <div class="resultscore" id="scoreText">0/30</div><p class="muted" style="text-align:center" id="percentText">0%</p>
+ <div class="feedback" id="feedbackBox"></div>
+ <div class="statrow"><div class="stat"><strong id="correctCount">0</strong><small>Correct</small></div><div class="stat"><strong id="incorrectCount">0</strong><small>Incorrect</small></div><div class="stat"><strong id="unansweredCount">0</strong><small>Unanswered</small></div></div>
+ <h3 style="margin-top:25px">Answer review</h3><div id="answerReview"></div>
+ <div class="nav"><button class="btn secondary" onclick="showDashboard()">Back to dashboard</button><button class="btn" onclick="beginExam()">Try again →</button></div>
+</section>
+
+<section id="leaderboardView" class="card hidden">
+ <div class="eyebrow">Leaderboard</div><h2>Top results on this device</h2><p class="muted">Only results saved in this browser appear here.</p><div id="leaderboardRows"></div><button class="btn secondary" onclick="showDashboard()">Back to dashboard</button>
+</section>
+</main>
+<footer>English Exam Platform © 2026 · Keep learning, keep growing.</footer>
+
+<script>
+const questions = [
+ {q:"I ___ a student.",o:["am","is","are","be"],a:0},
+ {q:"She ___ my best friend.",o:["am","are","is","be"],a:2},
+ {q:"They ___ at home today.",o:["is","am","are","be"],a:2},
+ {q:"He ___ not tired.",o:["am","are","is","be"],a:2},
+ {q:"We ___ not late.",o:["is","am","are","be"],a:2},
+ {q:"___ you ready for the test?",o:["Is","Am","Are","Be"],a:2},
+ {q:"___ your brother at school?",o:["Are","Is","Am","Be"],a:1},
+ {q:"I ___ from Uzbekistan.",o:["is","are","am","be"],a:2},
+ {q:"___ they your classmates?",o:["Is","Am","Are","Be"],a:2},
+ {q:"My parents ___ teachers.",o:["is","am","are","be"],a:2},
+ {q:"Choose the correct sentence.",o:["She are happy.","She am happy.","She is happy.","She be happy."],a:2},
+ {q:"Choose the negative sentence.",o:["I am not hungry.","I not am hungry.","I is not hungry.","I are not hungry."],a:0},
+ {q:"Choose the correct question.",o:["You are a student?","Are you a student?","Is you a student?","Am you a student?"],a:1},
+ {q:"The books ___ on the table.",o:["is","am","are","be"],a:2},
+ {q:"It ___ not cold today.",o:["are","am","is","be"],a:2},
+ {q:"This is ___ pencil. I bought it.",o:["my","his","her","their"],a:0},
+ {q:"Tom has a bike. It is ___ bike.",o:["her","his","our","their"],a:1},
+ {q:"Anna has a cat. It is ___ cat.",o:["his","my","her","our"],a:2},
+ {q:"We live here. This is ___ house.",o:["their","his","our","her"],a:2},
+ {q:"The children have toys. These are ___ toys.",o:["his","her","their","my"],a:2},
+ {q:"You have a new phone. Is this ___ phone?",o:["your","his","our","their"],a:0},
+ {q:"He loves ___ family.",o:["her","his","their","our"],a:1},
+ {q:"Mary is doing ___ homework.",o:["his","her","our","their"],a:1},
+ {q:"My brother and I like ___ school.",o:["their","our","his","her"],a:1},
+ {q:"The boys have a dog. It is ___ dog.",o:["my","her","their","our"],a:2},
+ {q:"You and your sister should bring ___ books.",o:["our","your","his","her"],a:1},
+ {q:"The boys are with ___ teacher.",o:["their","her","my","his"],a:0},
+ {q:"I am with ___ friends.",o:["his","her","my","their"],a:2},
+ {q:"Sara and I are students. ___ classroom is big.",o:["Their","Her","Our","His"],a:2},
+ {q:"Is this ___ bag, Alex? (the bag belongs to Alex)",o:["his","her","our","their"],a:0}
+];
+
+let authMode="login", currentUser=null, current=0, answers=[], remaining=1200, clock=null, completed=false;
+const $=id=>document.getElementById(id);
+const getUsers=()=>JSON.parse(localStorage.getItem("ee_demo_users")||"[]");
+const getResults=()=>JSON.parse(localStorage.getItem("ee_demo_results")||"[]");
+
+function showView(id){
+ ["authView","dashboardView","examView","resultView","leaderboardView"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function setAuthMode(mode){
+ authMode=mode;
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("registerTab").classList.toggle("active",mode==="register");
+ $("authTitle").textContent=mode==="login"?"Welcome back":"Create your account";
+ $("authDesc").textContent=mode==="login"?"Sign in to continue your practice.":"Set up a demo account on this device.";
+ $("authSubmit").textContent=mode==="login"?"Login to platform":"Create account";
+ $("authName").classList.toggle("hidden",mode==="login");
+ $("authError").textContent="";
+}
+
+function authenticate(){
+ const name=$("authName").value.trim();
+ const email=$("authEmail").value.trim().toLowerCase();
+ const password=$("authPassword").value;
+ $("authError").textContent="";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  $("authError").textContent="Please enter a valid email address.";return;
+ }
+ if(password.length<6){
+  $("authError").textContent="Password must be at least 6 characters.";return;
+ }
+ let users=getUsers();
+ if(authMode==="register"){
+  if(!name){$("authError").textContent="Please enter your full name.";return;}
+  if(users.some(u=>u.email===email)){
+   $("authError").textContent="An account with this email already exists on this device.";return;
+  }
+  users.push({name,email,password});
+  localStorage.setItem("ee_demo_users",JSON.stringify(users));
+  currentUser={name,email};
+ }else{
+  const user=users.find(u=>u.email===email&&u.password===password);
+  if(!user){
+   $("authError").textContent="Account not found or password is incorrect. Create an account first.";return;
+  }
+  currentUser={name:user.name,email:user.email};
+ }
+ sessionStorage.setItem("ee_demo_session",JSON.stringify(currentUser));
+ $("logoutBtn").classList.remove("hidden");
+ showDashboard();
+}
+
+function logout(){
+ clearInterval(clock);currentUser=null;
+ sessionStorage.removeItem("ee_demo_session");
+ $("logoutBtn").classList.add("hidden");
+ showView("authView");
+}
+
+function showDashboard(){
+ if(!currentUser){showView("authView");return;}
+ $("hello").textContent="Welcome, "+currentUser.name+"!";
+ const mine=getResults().filter(r=>r.email===currentUser.email).sort((a,b)=>b.percent-a.percent);
+ $("bestScore").textContent=mine.length?mine[0].percent+"%":"—";
+ $("testsTaken").textContent=mine.length;
+ $("recentResults").innerHTML=mine.length?mine.slice(0,3).map(r=>`<div class="boardrow"><span>${r.date}</span><b>${r.score}/${questions.length} · ${r.percent}%</b></div>`).join(""):"No tests completed yet.";
+ showView("dashboardView");
+}
+
+function beginExam(){
+ current=0;answers=Array(questions.length).fill(null);
+ remaining=1200;completed=false;clearInterval(clock);
+ showView("examView");renderQuestion();updateTimer();
+ clock=setInterval(()=>{
+  remaining--;updateTimer();
+  if(remaining<=0)finishExam(true);
+ },1000);
+}
+
+function updateTimer(){
+ let m=Math.floor(remaining/60),s=remaining%60;
+ $("timer").textContent=m+":"+String(s).padStart(2,"0");
+ $("timer").style.color=remaining<=60?"var(--bad)":"var(--gold)";
+}
+
+function renderQuestion(){
+ const q=questions[current];
+ $("questionNumber").textContent=`Question ${current+1} / ${questions.length}`;
+ $("questionText").textContent=q.q;
+ $("progressBar").style.width=((current+1)/questions.length*100)+"%";
+ $("answeredCount").textContent=answers.filter(a=>a!==null).length+" answered";
+ $("options").innerHTML="";
+ q.o.forEach((option,i)=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="option"+(answers[current]===i?" selected":"");
+  b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span></span>`;
+  b.querySelector("span:last-child").textContent=option;
+  b.onclick=()=>{answers[current]=i;renderQuestion();};
+  $("options").appendChild(b);
+ });
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").classList.toggle("hidden",current===questions.length-1);
+ $("finishBtn").classList.toggle("hidden",current!==questions.length-1);
+}
+
+function move(step){
+ if(step===1&&current===questions.length-1)return;
+ current=Math.max(0,Math.min(questions.length-1,current+step));
+ renderQuestion();
+}
+
+function finishExam(auto){
+ if(completed)return;
+ completed=true;clearInterval(clock);
+ let score=0;
+ questions.forEach((q,i)=>{if(answers[i]===q.a)score++;});
+ let percent=Math.round(score/questions.length*100);
+ let wrong=answers.filter((a,i)=>a!==null&&a!==questions[i].a).length;
+ let unanswered=answers.filter(a=>a===null).length;
+ const result={name:currentUser?.name||"Student",email:currentUser?.email||"",score,percent,date:new Date().toLocaleDateString()};
+ let all=getResults();all.push(result);
+ localStorage.setItem("ee_demo_results",JSON.stringify(all));
+ $("scoreText").textContent=score+"/"+questions.length;
+ $("percentText").textContent=percent+"% correct";
+ $("correctCount").textContent=score;
+ $("incorrectCount").textContent=wrong;
+ $("unansweredCount").textContent=unanswered;
+ let title,message;
+ if(percent>=80){
+  title="Outstanding work! 🏆";
+  message="You did a fantastic job! Your hard work is paying off. Keep it up!";
+ }else if(percent<50){
+  title="Don't give up! 💪";
+  message="Every mistake is a chance to learn. Review the answers, practise a little more and try again. You can improve!";
+ }else{
+  title="Good effort! 🌟";
+  message="You're making progress. Keep practising and you'll get even better!";
+ }
+ $("feedbackBox").innerHTML=`<h3>${title}</h3><p class="muted" style="margin:0">${message}</p>`+(auto?'<p class="muted" style="font-size:12px;margin-bottom:0">The time limit ended, so your answers were submitted automatically.</p>':"");
+ $("answerReview").innerHTML=questions.map((q,i)=>{
+  let ok=answers[i]===q.a;
+  let your=answers[i]===null?"Not answered":q.o[answers[i]];
+  return `<div class="reviewitem"><b>${i+1}. ${q.q}</b><br>Your answer: <span class="${ok?"correct":"wrong"}">${escapeHTML(your)}</span><br>Correct answer: <span class="correct">${escapeHTML(q.o[q.a])}</span></div>`;
+ }).join("");
+ showView("resultView");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function showLeaderboard(){
+ let rows=getResults().sort((a,b)=>b.percent-a.percent||b.score-a.score).slice(0,20);
+ $("leaderboardRows").innerHTML=rows.length?rows.map((r,i)=>`<div class="boardrow"><span><span class="rank">#${i+1}</span> &nbsp;${escapeHTML(r.name)}</span><b>${r.score}/${questions.length} · ${r.percent}%</b></div>`).join(""):'<p class="muted">No results yet. Complete a test to appear here.</p>';
+ showView("leaderboardView");
+}
+
+(function init(){
+ setAuthMode("login");
+ $("authName").classList.add("hidden");
+ try{
+  const s=JSON.parse(sessionStorage.getItem("ee_demo_session")||"null");
+  if(s){currentUser=s;$("logoutBtn").classList.remove("hidden");showDashboard();}
+ }catch(e){}
+})();
+</script>
+</body>
+                         </html>
